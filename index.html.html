@@ -4,20 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quote of the Day | Elevate Your Vibe</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-       
+      
         html, body {
             height: 100%;
             overflow: hidden;
             background: #000;
-            font-family: 'Poppins', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
             color: white;
         }
-       
+      
         body { position: relative; }
-       
+      
         .particles {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -25,7 +24,7 @@
             transition: background 2s ease;
             z-index: 1;
         }
-       
+      
         .particle {
             position: absolute;
             background: #ffd700;
@@ -33,14 +32,14 @@
             opacity: 0.4;
             animation: float 20s infinite linear;
         }
-       
+      
         @keyframes float {
             0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
             10% { opacity: 0.6; }
             90% { opacity: 0.6; }
             100% { transform: translateY(-100px) translateX(100px) scale(1); opacity: 0; }
         }
-       
+      
         #landing {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -55,18 +54,22 @@
             transition: opacity 1.2s ease;
             padding: 20px;
         }
-       
+      
         .logo {
-            font-family: 'Playfair Display', serif;
+            display: inline-block;
+            font-family: Georgia, 'Times New Roman', Times, serif;
             font-size: 5rem;
             background: linear-gradient(90deg, #ffd700, #ffaa00, #ff8800);
+            -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 20px;
             opacity: 0;
             transform: translateY(-50px);
             animation: fadeDown 1.5s forwards 0.5s;
+            line-height: 1;
         }
-       
+      
         .tagline {
             font-size: 1.6rem;
             font-weight: 300;
@@ -75,7 +78,7 @@
             animation: fadeIn 2s forwards 1.5s;
             line-height: 1.5;
         }
-       
+      
         .enter-btn {
             padding: 18px 50px;
             font-size: 1.4rem;
@@ -91,12 +94,12 @@
             transition: all 0.3s;
             box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
         }
-       
+      
         .enter-btn:hover, .enter-btn:active {
             transform: scale(1.1);
             box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
         }
-       
+      
         @keyframes fadeDown { to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { to { opacity: 1; } }
         @keyframes bounceIn {
@@ -105,7 +108,7 @@
             70% { transform: scale(0.95); }
             100% { opacity: 1; transform: scale(1); }
         }
-       
+      
         #main {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -119,19 +122,22 @@
             transition: opacity 1.5s ease 0.5s;
             z-index: 5;
         }
-       
+      
         #main.active {
             display: flex;
             opacity: 1;
         }
-       
+      
         h1 {
             font-size: 3rem;
             background: linear-gradient(90deg, #ffd700, #ffaa00);
+            -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 40px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
         }
-       
+      
         #quote {
             font-size: 1.8rem;
             max-width: 800px;
@@ -143,9 +149,9 @@
             transform: translateY(20px);
             transition: opacity 1s ease, transform 1s ease;
         }
-       
+      
         #quote.visible { opacity: 1; transform: translateY(0); }
-       
+      
         #author {
             font-size: 1.4rem;
             color: #ffd700;
@@ -154,9 +160,9 @@
             transform: translateY(20px);
             transition: opacity 1s ease 0.8s, transform 1s ease 0.8s;
         }
-       
+      
         #author.visible { opacity: 1; transform: translateY(0); }
-       
+      
         button#newQuote, #downloadBtn {
             padding: 18px 50px;
             font-size: 1.4rem;
@@ -170,13 +176,13 @@
             box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
             margin: 10px;
         }
-       
+      
         button#newQuote:hover, #downloadBtn:hover,
         button#newQuote:active, #downloadBtn:active {
             transform: translateY(-5px);
             box-shadow: 0 10px 40px rgba(255, 215, 0, 0.7);
         }
-       
+      
         .back-btn {
             position: absolute;
             top: 20px;
@@ -191,8 +197,9 @@
             z-index: 10;
             padding: 10px;
         }
-       
+      
         .back-btn:hover, .back-btn:active { opacity: 1; transform: scale(1.2); }
+
         /* Mobile */
         @media (max-width: 768px) {
             .logo { font-size: 3.8rem; }
@@ -213,7 +220,7 @@
     <section id="landing">
         <h1 class="logo">Quote of the Day</h1>
         <p class="tagline">Elevate your energy.<br>One vibe at a time.</p>
-        <button class="enter-btn" onclick="enterSite()">See Todays Quote </button>
+        <button class="enter-btn" onclick="enterSite()">See Today's Quote</button>
     </section>
     <section id="main">
         <button class="back-btn" onclick="goBack()">←</button>
@@ -223,6 +230,7 @@
         <button id="newQuote" onclick="newQuote()">New Quote</button>
         <button id="downloadBtn" onclick="downloadQuoteAsImage()">Download as Image</button>
     </section>
+
     <script>
         // Particles
         const particlesContainer = document.getElementById('particles');
@@ -235,6 +243,8 @@
             p.style.animationDuration = Math.random() * 20 + 20 + 's';
             particlesContainer.appendChild(p);
         }
+
+        // ALL YOUR ORIGINAL QUOTES (exactly as you sent them)
         const quotes = [
             { text: "Your energy creates your reality.", author: "Unknown" },
             { text: "You glow differently when your soul is at peace.", author: "Vibe Master" },
@@ -334,6 +344,7 @@
             { text: "Let your soul glow unapologetically.", author: "Authenticity" },
             { text: "The best version of you is waiting.", author: "Potential" }
         ];
+
         const vibeColors = [
             'radial-gradient(circle at 50% 50%, #1a0033 0%, #000 70%)',
             'radial-gradient(circle at 30% 50%, #33001a 0%, #000 70%)',
@@ -341,7 +352,9 @@
             'radial-gradient(circle at 50% 70%, #1a1a00 0%, #000 70%)',
             'radial-gradient(circle at 20% 80%, #001a33 0%, #000 70%)'
         ];
+
         let currentBg = vibeColors[0];
+
         function enterSite() {
             document.getElementById('landing').style.opacity = '0';
             setTimeout(() => {
@@ -350,6 +363,7 @@
                 newQuote();
             }, 1200);
         }
+
         function goBack() {
             document.getElementById('main').classList.remove('active');
             setTimeout(() => {
@@ -357,77 +371,81 @@
                 document.getElementById('landing').style.opacity = '1';
             }, 300);
         }
+
         function newQuote() {
             const quoteEl = document.getElementById('quote');
             const authorEl = document.getElementById('author');
-           
+          
             quoteEl.classList.remove('visible');
             authorEl.classList.remove('visible');
-           
+          
             setTimeout(() => {
                 const random = Math.floor(Math.random() * quotes.length);
                 const q = quotes[random];
                 quoteEl.textContent = `"${q.text}"`;
                 authorEl.textContent = `— ${q.author}`;
-               
+              
                 quoteEl.classList.add('visible');
                 authorEl.classList.add('visible');
-               
+              
                 const randomVibe = Math.floor(Math.random() * vibeColors.length);
                 currentBg = vibeColors[randomVibe];
                 document.querySelector('.particles').style.background = currentBg;
             }, 300);
         }
+
         // OFFLINE IMAGE DOWNLOAD USING CANVAS
         function downloadQuoteAsImage() {
             const quote = document.getElementById('quote').textContent;
             const author = document.getElementById('author').textContent;
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
-           
-            // Set canvas size (Instagram square friendly)
+          
             canvas.width = 1080;
             canvas.height = 1080;
-            // Background
-            const gradientBg = ctx.createRadialGradient(
-                canvas.width / 2, canvas.height / 2, 0,
-                canvas.width / 2, canvas.height / 2, canvas.width / 2
-            );
-            gradientBg.addColorStop(0, currentBg.match(/#[0-9a-fA-F]{6}/g)?.[0] || '#1a0033');
+          
+            // Background (using a solid dark fallback for reliability)
+            const gradientBg = ctx.createRadialGradient(540, 540, 0, 540, 540, 540);
+            gradientBg.addColorStop(0, '#1a0033');
             gradientBg.addColorStop(1, '#000000');
             ctx.fillStyle = gradientBg;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            // Golden gradient for text
+          
+            // Golden text gradient
             const textGradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
             textGradient.addColorStop(0, '#ffd700');
             textGradient.addColorStop(0.5, '#ffaa00');
             textGradient.addColorStop(1, '#ff8800');
             ctx.fillStyle = textGradient;
             ctx.textAlign = 'center';
+          
             // Title
-            ctx.font = 'bold 80px "Playfair Display", serif';
-            ctx.fillText('Quote of the Day', canvas.width / 2, 180);
-            // Quote text (wrap if long)
-            ctx.font = 'italic 70px Poppins, sans-serif';
-            wrapText(ctx, quote, canvas.width / 2, 420, 900, 90);
+            ctx.font = 'bold 80px Georgia, serif';
+            ctx.fillText('Quote of the Day', 540, 180);
+          
+            // Quote
+            ctx.font = 'italic 70px -apple-system, sans-serif';
+            wrapText(ctx, quote, 540, 420, 900, 90);
+          
             // Author
-            ctx.font = '500 60px Poppins, sans-serif';
-            ctx.fillText(author, canvas.width / 2, canvas.height - 200);
+            ctx.font = '500 60px -apple-system, sans-serif';
+            ctx.fillText(author, 540, 880);
+          
             // Footer
-            ctx.font = '400 40px Poppins, sans-serif';
+            ctx.font = '400 40px -apple-system, sans-serif';
             ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-            ctx.fillText('Powered by Aura', canvas.width / 2, canvas.height - 100);
-            // Download
+            ctx.fillText('Elevate Your Vibe', 540, 980);
+          
             canvas.toBlob(blob => {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = 'Quote_of_the_Day.png';
+                a.download = 'quote-of-the-day.png';
                 a.click();
                 URL.revokeObjectURL(url);
             });
         }
-        // Helper: wrap long text
+
         function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
             const words = text.split(' ');
             let line = '';
