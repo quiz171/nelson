@@ -57,18 +57,15 @@
       
         .logo {
             display: inline-block;
-            font-family: Georgia, 'Times New Roman', Times, serif;
-            font-size: 5rem;
-            background: linear-gradient(90deg, #ffd700, #ffaa00, #ff8800);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
             margin-bottom: 20px;
             opacity: 0;
             transform: translateY(-50px);
             animation: fadeDown 1.5s forwards 0.5s;
             line-height: 1;
         }
+
+        .logo svg { display: block; width: min(86vw, 560px); height: auto; }
+        .logo text { font-family: Georgia, 'Times New Roman', Times, serif; font-weight: 700; }
       
         .tagline {
             font-size: 1.6rem;
@@ -218,7 +215,18 @@
 <body>
     <div class="particles" id="particles"></div>
     <section id="landing">
-        <h1 class="logo">Quote of the Day</h1>
+        <div class="logo">
+            <svg viewBox="0 0 900 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Quote of the Day">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" x2="100%">
+                        <stop offset="0%" stop-color="#ffd700" />
+                        <stop offset="60%" stop-color="#ffaa00" />
+                        <stop offset="100%" stop-color="#ff8800" />
+                    </linearGradient>
+                </defs>
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="48" fill="url(#logoGradient)">Quote of the Day</text>
+            </svg>
+        </div>
         <p class="tagline">Elevate your energy.<br>One vibe at a time.</p>
         <button class="enter-btn" onclick="enterSite()">See Today's Quote</button>
     </section>
